@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>N951NB Dry Lease Economics</title>
+<style>
+  :root{
+    --ink:#e8e6e1; --muted:#9aa3ab; --line:#2c3239; --paper:#1b2026; --soft:#111418; --hdr:#0a0c0f;
+    --field:#12161a; --fieldline:#3a424b;
+    --gold:#c9a464; --gold-soft:#2a2418;
+    --good:#4cbb7a; --good-bg:#14261b; --bad:#e56b6b; --bad-bg:#2b1717;
+    --s1:#338ced; --s2:#d28e05; --s3:#00a888; --rev:#c8cdd2;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--soft);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;}
+  .app{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:640px}
+  header{background:var(--hdr);border-top:5px solid var(--gold);padding:10px 22px;display:flex;align-items:center;gap:18px;flex:none}
+  header img{height:34px;width:auto}
+  header .div{width:1px;align-self:stretch;background:rgba(255,255,255,.18)}
+  .eyebrow{letter-spacing:.28em;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:20px;color:#fff;margin:1px 0 0}
+  header .spacer{flex:1}
+  header .tag{color:#b9c0c7;font-size:12px;font-style:italic;text-align:right}
+  main{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;gap:14px;padding:14px 18px 10px}
+  .col{display:flex;flex-direction:column;gap:12px;min-height:0}
+  main > .col:first-child{overflow:auto}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h2{font-family:Georgia,serif;font-size:15px;font-weight:600;margin:0 0 2px}
+  .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .sub{font-size:12px;color:var(--muted)}
+
+  /* inputs */
+  .inp{padding:8px 0 7px;border-top:1px solid var(--line)}
+  .inp:first-of-type{border-top:0;padding-top:6px}
+  .inp .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .num{display:flex;align-items:center;border:1px solid var(--fieldline);border-radius:6px;background:var(--field);padding:0 8px;width:140px;flex:none}
+  .num:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+  .num span{color:var(--muted);font-size:13px}
+  .num input{border:0;outline:0;font:inherit;font-size:17px;font-weight:600;width:100%;padding:4px 2px;text-align:right;color:var(--ink);background:transparent;font-variant-numeric:tabular-nums}
+  .inp label.k{display:block}
+  input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--gold);height:18px}
+  .hint{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .asum{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .acard{flex:1;min-height:0;display:flex;flex-direction:column}
+  .acard .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--gold);background:var(--gold);color:#111418;border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+  .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--fieldline)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .drivers{margin-top:8px;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+  .drv{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;font-size:12px}
+  .drv .nm{display:flex;justify-content:space-between;gap:6px}
+  .drv .nm span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+  .drv .bar{height:6px;background:#2c3239;border-radius:3px;overflow:hidden}
+  .drv .bar i{display:block;height:100%;border-radius:3px}
+  .grp{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+  /* overlay */
+  .ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:20;padding:18px}
+  .ov.open{display:flex}
+  .panel{background:var(--paper);border-radius:12px;margin:auto;width:min(1180px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.6);border:1px solid var(--line)}
+  .phead{display:flex;align-items:center;gap:18px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .phead h2{font-family:Georgia,serif;font-size:17px;margin:0}
+  .phead .tot{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .phead .tot b{color:var(--ink);font-size:14px}
+  .phead .sp{flex:1}
+  .pbody{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 22px;padding:10px 18px 14px;overflow:auto;min-height:0}
+  .pcol h3{font-size:12px;margin:4px 0 4px;display:flex;justify-content:space-between;border-bottom:2px solid var(--gold);padding-bottom:4px}
+  .pcol h3 span{font-variant-numeric:tabular-nums}
+  .li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #262c33;font-size:12.5px}
+  .li label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .li .num{width:118px;padding:0 6px}
+  .li .num input{font-size:13px;font-weight:600;padding:2px 2px}
+  .li .num span{font-size:11px}
+  .li.chg label{font-weight:700}
+  .pfoot{padding:8px 18px 12px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:860px){ .pbody{grid-template-columns:1fr} .ov{padding:0} .panel{border-radius:0;height:100%} }
+  .linkbtn{background:none;border:0;color:var(--gold);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;flex:none}
+  .kpi{padding:12px 16px}
+  .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+  .kpi.hero .v{font-size:30px}
+  .kpi.hero.pos{background:var(--good-bg);border-color:#24442f}
+  .kpi.hero.neg{background:var(--bad-bg);border-color:#4a2525}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+  .pos .pill{background:#1f3b2a;color:var(--good)} .neg .pill{background:#3d1f1f;color:var(--bad)}
+  .pos .v{color:var(--good)} .neg .v{color:var(--bad)}
+
+  .charts{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+  .chart{display:flex;flex-direction:column;min-height:200px}
+  .chart .plot{flex:1;min-height:0;position:relative}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .tip{position:absolute;pointer-events:none;background:#000;border:1px solid #3a424b;color:#fff;font-size:12px;border-radius:6px;padding:6px 9px;white-space:nowrap;opacity:0;transition:opacity .08s;z-index:5;font-variant-numeric:tabular-nums;line-height:1.45}
+  .tip b{font-weight:700}
+  svg text{font-family:inherit;font-variant-numeric:tabular-nums}
+
+  .compare{flex:none;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;align-items:stretch;padding:10px 16px}
+  .compare > div{padding:2px 14px;border-left:1px solid var(--line)}
+  .compare > div:first-child{border-left:0;padding-left:0;max-width:210px}
+  .compare .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+  .compare .v.neg{color:var(--bad)} .compare .v.pos{color:var(--good)}
+  footer{flex:none;padding:0 18px 8px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+
+  .njs{display:block;background:var(--gold);color:#111418;text-align:center;padding:12px 16px;font-weight:700;font-size:15px;text-decoration:none}
+  .njs span{display:block;font-weight:500;font-size:12.5px;margin-top:2px}
+  @media (max-width: 1100px){
+    .kpis{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 860px){
+    .app{height:auto;min-height:0}
+    main{grid-template-columns:1fr;padding:12px}
+    .charts{grid-template-columns:1fr}
+    .chart{min-height:270px}
+    .compare{grid-template-columns:1fr 1fr}
+    .compare > div{border-left:0;padding:6px 0}
+    .compare > div:first-child{grid-column:1/-1;max-width:none}
+    header{padding:10px 14px} header .tag{display:none} h1{font-size:17px}
+    header img{height:26px}
+    footer{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<noscript><a class="njs" href="https://prismjet.space/tools/n951nb-lease.html">Tap to open the interactive calculator<span>This preview shows the default numbers only. The link opens the version you can change.</span></a></noscript>
+<div class="app">
+  <header>
+    <img src="data:image/png;base64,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" alt="PrismJet">
+    <div class="div"></div>
+    <div>
+      <div class="eyebrow">N951NB · 2007 Challenger 300 · Exclusive Dry Lease</div>
+      <h1>Lease Economics Calculator</h1>
+    </div>
+    <div class="spacer"></div>
+    <div class="tag">Annual estimate · Draft for internal discussion</div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section class="card">
+        <h2>Deal inputs</h2>
+        <div class="inp">
+          <div class="row"><label class="k" for="rate">Rate / block hr</label>
+            <div class="num"><span>$</span><input id="rate" inputmode="numeric" autocomplete="off" value="7,000"></div></div>
+          <input type="range" id="rate_r" min="4000" max="12000" step="50" aria-label="Charter rate slider" value="7000">
+          <div class="hint" id="rate_h">Last 12 mo actual retail: $7,476 / block hr</div>
+        </div>
+        <div class="inp">
+          <div class="row"><label class="k" for="lease">Monthly lease</label>
+            <div class="num"><span>$</span><input id="lease" inputmode="numeric" autocomplete="off" value="100,000"></div></div>
+          <input type="range" id="lease_r" min="50000" max="175000" step="1000" aria-label="Monthly lease slider" value="100000">
+          <div class="hint" id="lease_h">$1,200,000 / yr · 0.91% of $11.0M reference value</div>
+        </div>
+        <div class="inp">
+          <div class="row"><label class="k" for="hrs">Flight hrs / year</label>
+            <div class="num"><input id="hrs" inputmode="numeric" autocomplete="off" value="600"><span>hrs</span></div></div>
+          <input type="range" id="hrs_r" min="0" max="1200" step="10" aria-label="Annual flight hours slider" value="600">
+          <div class="hint" id="hrs_h">= 678 block hrs/yr · 56.5 block hrs/mo</div>
+        </div>
+      </section>
+
+      <section class="card acard">
+        <div class="head">
+          <div><h2>Cost assumptions</h2><div class="asum" id="asum">Fixed $1.29M/yr · Variable $3,601/flight hr</div></div>
+          <button class="btn" id="openA" type="button">Edit</button>
+        </div>
+        <div class="drivers" id="drivers"><div class="grp">Largest costs at 600 hrs (excl. lease)</div><div class="drv"><div class="nm"><span>Fuel</span><span>$1.10M</span></div><div class="bar"><i style="width:100.0%;background:var(--s3)"></i></div></div><div class="drv"><div class="nm"><span>Engine program</span><span>$881K</span></div><div class="bar"><i style="width:80.0%;background:var(--s3)"></i></div></div><div class="drv"><div class="nm"><span>Crew salaries</span><span>$621K</span></div><div class="bar"><i style="width:56.4%;background:var(--s2)"></i></div></div><div class="drv"><div class="nm"><span>Maintenance</span><span>$310K</span></div><div class="bar"><i style="width:28.1%;background:var(--s2)"></i></div></div><div class="drv"><div class="nm"><span>Base hangar fee</span><span>$117K</span></div><div class="bar"><i style="width:10.6%;background:var(--s2)"></i></div></div><div class="drv"><div class="nm"><span>Wifi usage</span><span>$102K</span></div><div class="bar"><i style="width:9.3%;background:var(--s2)"></i></div></div><div class="legend" style="margin-top:4px"><span><i style="background:var(--s2)"></i>Fixed</span><span><i style="background:var(--s3)"></i>Variable</span></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <div class="kpis">
+        <div class="card kpi hero pos" id="k_net"><span class="k">Annual net profit</span><div class="v" id="v_net">$96,719<span class="pill">▲ Profit</span></div><div class="sub" id="s_net">$4,746,000 revenue − $4,649,281 cost</div></div>
+        <div class="card kpi"><span class="k">Breakeven</span><div class="v" id="v_be">578 hrs</div><div class="sub" id="s_be">653 block hrs · 54.4 block/mo</div></div>
+        <div class="card kpi"><span class="k">Profit margin</span><div class="v" id="v_m">2.0%</div><div class="sub" id="s_m">Net profit ÷ charter revenue</div></div>
+        <div class="card kpi"><span class="k">Contribution / flight hr</span><div class="v" id="v_c">$4,309</div><div class="sub" id="s_c">$7,910 billed − $3,601 variable</div></div>
+      </div>
+
+      <div class="charts">
+        <section class="card chart">
+          <h2>Revenue vs cost</h2><div class="sub">Annual, at the selected hours</div>
+          <div class="plot" id="barPlot"><svg id="bar" role="img" aria-label="Annual revenue compared with stacked annual cost" viewBox="0 0 427 356"><line x1="74" x2="74" y1="10" y2="332" stroke="#4a525b" stroke-width="1"></line><text x="74" y="350" text-anchor="middle" font-size="10.5" fill="#9aa3ab">$0</text><line x1="187.66666666666666" x2="187.66666666666666" y1="10" y2="332" stroke="#2a3037" stroke-width="1"></line><text x="187.66666666666666" y="350" text-anchor="middle" font-size="10.5" fill="#9aa3ab">$2.00M</text><line x1="301.3333333333333" x2="301.3333333333333" y1="10" y2="332" stroke="#2a3037" stroke-width="1"></line><text x="301.3333333333333" y="350" text-anchor="middle" font-size="10.5" fill="#9aa3ab">$4.00M</text><line x1="415" x2="415" y1="10" y2="332" stroke="#2a3037" stroke-width="1"></line><text x="415" y="350" text-anchor="middle" font-size="10.5" fill="#9aa3ab">$6.00M</text><text x="64" y="107.66666666666667" text-anchor="end" font-size="12" font-weight="700" fill="#e8e6e1">Revenue</text><text x="64" y="121.66666666666667" text-anchor="end" font-size="11" fill="#9aa3ab">$4.75M</text><path d="M74,86.66666666666667H339.73099999999994Q343.73099999999994,86.66666666666667 343.73099999999994,90.66666666666667V128.66666666666669Q343.73099999999994,132.66666666666669 339.73099999999994,132.66666666666669H74Z" fill="var(--rev)"></path><text x="82" y="113.66666666666667" font-size="11.5" font-weight="700" fill="#0b0e11" pointer-events="none">$4.75M</text><rect x="74" y="82.66666666666667" width="269.73099999999994" height="54" fill="transparent" style="cursor:default"></rect><text x="64" y="230.33333333333334" text-anchor="end" font-size="12" font-weight="700" fill="#e8e6e1">Cost</text><text x="64" y="244.33333333333334" text-anchor="end" font-size="11" fill="#9aa3ab">$4.65M</text><rect x="74" y="209.33333333333334" width="66.19999999999999" height="46" fill="var(--s1)"></rect><text x="82" y="236.33333333333334" font-size="11.5" font-weight="700" fill="#0b0e11" pointer-events="none">$1.20M</text><rect x="74" y="205.33333333333334" width="66.19999999999999" height="54" fill="transparent" style="cursor:default"></rect><rect x="142.2" y="209.33333333333334" width="71.22538463166669" height="46" fill="var(--s2)"></rect><text x="150.2" y="236.33333333333334" font-size="11.5" font-weight="700" fill="#0b0e11" pointer-events="none">$1.29M</text><rect x="142.2" y="205.33333333333334" width="71.22538463166669" height="54" fill="transparent" style="cursor:default"></rect><path d="M215.42538463166667,209.33333333333334H334.23414763166664Q338.23414763166664,209.33333333333334 338.23414763166664,213.33333333333334V251.33333333333334Q338.23414763166664,255.33333333333334 334.23414763166664,255.33333333333334H215.42538463166667Z" fill="var(--s3)"></path><text x="223.42538463166667" y="236.33333333333334" font-size="11.5" font-weight="700" fill="#0b0e11" pointer-events="none">$2.16M</text><rect x="215.42538463166667" y="205.33333333333334" width="122.80876299999997" height="54" fill="transparent" style="cursor:default"></rect><text x="78" y="175.00000000000003" font-size="11.5" font-weight="700" fill="#4cbb7a">Net profit $96,719</text></svg><div class="tip" id="barTip"></div></div>
+          <div class="legend">
+            <span><i style="background:var(--rev)"></i>Revenue</span>
+            <span><i style="background:var(--s1)"></i>Lease rent</span>
+            <span><i style="background:var(--s2)"></i>Fixed op.</span>
+            <span><i style="background:var(--s3)"></i>Variable op.</span>
+          </div>
+        </section>
+        <section class="card chart">
+          <h2>Net profit by annual flight hours</h2><div class="sub">Current rate, lease and assumptions held constant</div>
+          <div class="plot" id="linePlot"><svg id="line" role="img" aria-label="Annual net profit across 0 to 1,200 flight hours" viewBox="0 0 543 376"><line x1="56" x2="529" y1="350" y2="350" stroke="#2a3037" stroke-width="1"></line><text x="48" y="353.5" text-anchor="end" font-size="10.5" fill="#9aa3ab">−$4.00M</text><line x1="56" x2="529" y1="265.5" y2="265.5" stroke="#2a3037" stroke-width="1"></line><text x="48" y="269" text-anchor="end" font-size="10.5" fill="#9aa3ab">−$2.00M</text><line x1="56" x2="529" y1="181" y2="181" stroke="#5d666f" stroke-width="1.25"></line><text x="48" y="184.5" text-anchor="end" font-size="10.5" fill="#9aa3ab">$0</text><line x1="56" x2="529" y1="96.5" y2="96.5" stroke="#2a3037" stroke-width="1"></line><text x="48" y="100" text-anchor="end" font-size="10.5" fill="#9aa3ab">$2.00M</text><line x1="56" x2="529" y1="12" y2="12" stroke="#2a3037" stroke-width="1"></line><text x="48" y="15.5" text-anchor="end" font-size="10.5" fill="#9aa3ab">$4.00M</text><text x="56" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">0</text><text x="134.83333333333331" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">200</text><text x="213.66666666666666" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">400</text><text x="292.5" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">600</text><text x="371.3333333333333" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">800</text><text x="450.1666666666667" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">1,000</text><text x="529" y="368" text-anchor="middle" font-size="10.5" fill="#9aa3ab">1,200</text><rect x="56" y="12" width="473" height="169" fill="#4cbb7a" opacity="0.07"></rect><rect x="56" y="181" width="473" height="169" fill="#e56b6b" opacity="0.05"></rect><line x1="56" x2="529" y1="167.61896025" y2="167.61896025" stroke="#c9a464" stroke-width="1.5" stroke-dasharray="5 4"></line><text x="62" y="162.61896025" font-size="10.5" font-weight="600" fill="#c9a464">Last 12 mo profit, current structure $317K</text><path d="M56.0,286.1L59.9,284.3L63.9,282.5L67.8,280.7L71.8,278.9L75.7,277.0L79.7,275.2L83.6,273.4L87.5,271.6L91.5,269.8L95.4,267.9L99.4,266.1L103.3,264.3L107.2,262.5L111.2,260.7L115.1,258.8L119.1,257.0L123.0,255.2L127.0,253.4L130.9,251.5L134.8,249.7L138.8,247.9L142.7,246.1L146.7,244.3L150.6,242.4L154.5,240.6L158.5,238.8L162.4,237.0L166.4,235.2L170.3,233.3L174.3,231.5L178.2,229.7L182.1,227.9L186.1,226.1L190.0,224.2L194.0,222.4L197.9,220.6L201.8,218.8L205.8,217.0L209.7,215.1L213.7,213.3L217.6,211.5L221.5,209.7L225.5,207.9L229.4,206.0L233.4,204.2L237.3,202.4L241.3,200.6L245.2,198.8L249.1,196.9L253.1,195.1L257.0,193.3L261.0,191.5L264.9,189.7L268.9,187.8L272.8,186.0L276.7,184.2L280.7,182.4L284.6,180.6L288.6,178.7L292.5,176.9L296.4,175.1L300.4,173.3L304.3,171.5L308.3,169.6L312.2,167.8L316.2,166.0L320.1,164.2L324.0,162.4L328.0,160.5L331.9,158.7L335.9,156.9L339.8,155.1L343.7,153.2L347.7,151.4L351.6,149.6L355.6,147.8L359.5,146.0L363.4,144.1L367.4,142.3L371.3,140.5L375.3,138.7L379.2,136.9L383.2,135.0L387.1,133.2L391.0,131.4L395.0,129.6L398.9,127.8L402.9,125.9L406.8,124.1L410.8,122.3L414.7,120.5L418.6,118.7L422.6,116.8L426.5,115.0L430.5,113.2L434.4,111.4L438.3,109.6L442.3,107.7L446.2,105.9L450.2,104.1L454.1,102.3L458.1,100.5L462.0,98.6L465.9,96.8L469.9,95.0L473.8,93.2L477.8,91.4L481.7,89.5L485.6,87.7L489.6,85.9L493.5,84.1L497.5,82.3L501.4,80.4L505.3,78.6L509.3,76.8L513.2,75.0L517.2,73.2L521.1,71.3L525.1,69.5L529.0,67.7" fill="none" stroke="#d8dde2" stroke-width="2" stroke-linejoin="round"></path><line x1="283.65174386358666" x2="283.65174386358666" y1="12" y2="350" stroke="#9aa3ab" stroke-width="1" stroke-dasharray="2 3"></line><text x="289.65174386358666" y="342" text-anchor="start" font-size="10.5" font-weight="600" fill="#9aa3ab">Breakeven 578 hrs</text><circle cx="292.5" cy="176.9136302775" r="6" fill="#4cbb7a" stroke="#1b2026" stroke-width="2"></circle><text x="302.5" y="192.9136302775" text-anchor="start" font-size="11.5" font-weight="700" fill="#4cbb7a">600 hrs: $97K</text><line x1="140.11516666666665" x2="140.11516666666665" y1="177" y2="185" stroke="#c9a464" stroke-width="2"></line><text x="140.11516666666665" y="197" text-anchor="middle" font-size="10" fill="#c9a464">Last yr volume</text><line x1="0" x2="0" y1="12" y2="350" stroke="#e8e6e1" stroke-width="1" opacity="0" pointer-events="none"></line><circle r="4.5" fill="#d8dde2" stroke="#1b2026" stroke-width="2" opacity="0" pointer-events="none"></circle><rect x="56" y="12" width="473" height="338" fill="transparent"></rect></svg><div class="tip" id="lineTip"></div></div>
+        </section>
+      </div>
+
+      <section class="card compare">
+        <div><span class="k">vs last 12 months</span><div class="sub" style="margin-top:3px">Current structure: <span id="c_note">234 block hrs, owner paid $6,122/hr, retail $7,476/hr</span></div></div>
+        <div><span class="k">PrismJet profit, last 12 mo</span><div class="v pos" id="c_now">$316,711</div><div class="sub" id="c_now_s">$1,353 / block hr, no aircraft costs</div></div>
+        <div><span class="k">Lease, at selected hours</span><div class="v pos" id="c_sel">$96,719</div><div class="sub" id="c_sel_s">−$220K vs last 12 mo, at 678 block hrs</div></div>
+        <div><span class="k">Lease, at last year's volume</span><div class="v neg" id="c_same">−$1,568,974</div><div class="sub" id="c_same_s">213.4 charter flight hrs (JetInsight) at the selected rate and costs</div></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>Net profit = charter revenue (rate × block hrs) − lease rent − fixed annual cost − variable cost (per flight hr × flight hrs).</span>
+    <span>Estimates only. Excludes FET and the security deposit. Costs default to JetInsight actuals, last 12 months.</span>
+  </footer>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="panel">
+    <div class="phead">
+      <h2 id="ovTitle">Cost assumptions</h2>
+      <div class="tot">Fixed <b id="t_fix">$1,288,423</b>/yr</div>
+      <div class="tot">Variable <b id="t_var">$3,601</b>/flight hr</div>
+      <div class="tot">Net profit <b id="t_net" style="color: rgb(76, 187, 122);">$96,719</b></div>
+      <div class="sp"></div>
+      <button class="btn ghost" id="resetA" type="button">Reset to JetInsight actuals</button>
+      <button class="btn" id="closeA" type="button">Done</button>
+    </div>
+    <div class="pbody">
+      <div class="pcol"><h3>Fixed, $ per year <span id="h_fix">$1,288,423</span></h3><div id="l_fix"><div class="li" id="r_f0"><label for="f0">Crew salaries</label><div class="num"><span>$</span><input id="f0" inputmode="decimal" autocomplete="off" value="621,092"><span>/yr</span></div></div><div class="li" id="r_f1"><label for="f1">Maintenance</label><div class="num"><span>$</span><input id="f1" inputmode="decimal" autocomplete="off" value="309,602"><span>/yr</span></div></div><div class="li" id="r_f2"><label for="f2">Base hangar fee</label><div class="num"><span>$</span><input id="f2" inputmode="decimal" autocomplete="off" value="117,117"><span>/yr</span></div></div><div class="li" id="r_f3"><label for="f3">Wifi usage</label><div class="num"><span>$</span><input id="f3" inputmode="decimal" autocomplete="off" value="102,413"><span>/yr</span></div></div><div class="li" id="r_f4"><label for="f4">Training</label><div class="num"><span>$</span><input id="f4" inputmode="decimal" autocomplete="off" value="50,266"><span>/yr</span></div></div><div class="li" id="r_f5"><label for="f5">Insurance</label><div class="num"><span>$</span><input id="f5" inputmode="decimal" autocomplete="off" value="42,944"><span>/yr</span></div></div><div class="li" id="r_f6"><label for="f6">Employee benefits</label><div class="num"><span>$</span><input id="f6" inputmode="decimal" autocomplete="off" value="34,709"><span>/yr</span></div></div><div class="li" id="r_f7"><label for="f7">Aircraft cleaning</label><div class="num"><span>$</span><input id="f7" inputmode="decimal" autocomplete="off" value="6,289"><span>/yr</span></div></div><div class="li" id="r_f8"><label for="f8">Contract crew</label><div class="num"><span>$</span><input id="f8" inputmode="decimal" autocomplete="off" value="2,400"><span>/yr</span></div></div><div class="li" id="r_f9"><label for="f9">Aircraft miscellaneous</label><div class="num"><span>$</span><input id="f9" inputmode="decimal" autocomplete="off" value="819"><span>/yr</span></div></div><div class="li" id="r_f10"><label for="f10">Postage / handling</label><div class="num"><span>$</span><input id="f10" inputmode="decimal" autocomplete="off" value="391"><span>/yr</span></div></div><div class="li" id="r_f11"><label for="f11">Dues and subscriptions</label><div class="num"><span>$</span><input id="f11" inputmode="decimal" autocomplete="off" value="381"><span>/yr</span></div></div></div>
+        <h3 style="margin-top:14px">Billing <span></span></h3>
+        <div class="li"><label for="ratio">Block-to-flight ratio (678 ÷ 600)</label><div class="num"><input id="ratio" inputmode="decimal" autocomplete="off" value="1.13"><span>×</span></div></div>
+      </div>
+      <div class="pcol"><h3>Variable, $ per flight hr <span id="h_var1">$3,601 total</span></h3><div id="l_var1"><div class="li" id="r_v0"><label for="v0">Fuel</label><div class="num"><span>$</span><input id="v0" inputmode="decimal" autocomplete="off" value="1,836.35"><span>/hr</span></div></div><div class="li" id="r_v1"><label for="v1">Engine program</label><div class="num"><span>$</span><input id="v1" inputmode="decimal" autocomplete="off" value="1,469.10"><span>/hr</span></div></div><div class="li" id="r_v2"><label for="v2">Crew airline</label><div class="num"><span>$</span><input id="v2" inputmode="decimal" autocomplete="off" value="43.53"><span>/hr</span></div></div><div class="li" id="r_v3"><label for="v3">Crew hotel</label><div class="num"><span>$</span><input id="v3" inputmode="decimal" autocomplete="off" value="42.89"><span>/hr</span></div></div><div class="li" id="r_v4"><label for="v4">Other FBO fee</label><div class="num"><span>$</span><input id="v4" inputmode="decimal" autocomplete="off" value="34.91"><span>/hr</span></div></div><div class="li" id="r_v5"><label for="v5">Ramp fee</label><div class="num"><span>$</span><input id="v5" inputmode="decimal" autocomplete="off" value="24.38"><span>/hr</span></div></div><div class="li" id="r_v6"><label for="v6">Crew meal</label><div class="num"><span>$</span><input id="v6" inputmode="decimal" autocomplete="off" value="21.37"><span>/hr</span></div></div><div class="li" id="r_v7"><label for="v7">Ground handling fee</label><div class="num"><span>$</span><input id="v7" inputmode="decimal" autocomplete="off" value="20.59"><span>/hr</span></div></div><div class="li" id="r_v8"><label for="v8">Customs fee</label><div class="num"><span>$</span><input id="v8" inputmode="decimal" autocomplete="off" value="20.29"><span>/hr</span></div></div><div class="li" id="r_v9"><label for="v9">Crew ground transportation</label><div class="num"><span>$</span><input id="v9" inputmode="decimal" autocomplete="off" value="17.51"><span>/hr</span></div></div><div class="li" id="r_v10"><label for="v10">International handling</label><div class="num"><span>$</span><input id="v10" inputmode="decimal" autocomplete="off" value="16.88"><span>/hr</span></div></div><div class="li" id="r_v11"><label for="v11">Airport / facility fee</label><div class="num"><span>$</span><input id="v11" inputmode="decimal" autocomplete="off" value="12.20"><span>/hr</span></div></div></div></div>
+      <div class="pcol"><h3>Variable, continued <span></span></h3><div id="l_var2"><div class="li" id="r_v12"><label for="v12">Trip bonus</label><div class="num"><span>$</span><input id="v12" inputmode="decimal" autocomplete="off" value="12.08"><span>/hr</span></div></div><div class="li" id="r_v13"><label for="v13">Aircraft stock</label><div class="num"><span>$</span><input id="v13" inputmode="decimal" autocomplete="off" value="11.93"><span>/hr</span></div></div><div class="li" id="r_v14"><label for="v14">Parking fee</label><div class="num"><span>$</span><input id="v14" inputmode="decimal" autocomplete="off" value="5.36"><span>/hr</span></div></div><div class="li" id="r_v15"><label for="v15">Special event fee</label><div class="num"><span>$</span><input id="v15" inputmode="decimal" autocomplete="off" value="3.73"><span>/hr</span></div></div><div class="li" id="r_v16"><label for="v16">Landing fee</label><div class="num"><span>$</span><input id="v16" inputmode="decimal" autocomplete="off" value="2.19"><span>/hr</span></div></div><div class="li" id="r_v17"><label for="v17">Lavatory fee</label><div class="num"><span>$</span><input id="v17" inputmode="decimal" autocomplete="off" value="1.87"><span>/hr</span></div></div><div class="li" id="r_v18"><label for="v18">Crew miscellaneous</label><div class="num"><span>$</span><input id="v18" inputmode="decimal" autocomplete="off" value="1.32"><span>/hr</span></div></div><div class="li" id="r_v19"><label for="v19">Tips</label><div class="num"><span>$</span><input id="v19" inputmode="decimal" autocomplete="off" value="0.95"><span>/hr</span></div></div><div class="li" id="r_v20"><label for="v20">Customer miscellaneous</label><div class="num"><span>$</span><input id="v20" inputmode="decimal" autocomplete="off" value="0.88"><span>/hr</span></div></div><div class="li" id="r_v21"><label for="v21">Pax ground transportation</label><div class="num"><span>$</span><input id="v21" inputmode="decimal" autocomplete="off" value="0.57"><span>/hr</span></div></div><div class="li" id="r_v22"><label for="v22">Catering</label><div class="num"><span>$</span><input id="v22" inputmode="decimal" autocomplete="off" value="0.30"><span>/hr</span></div></div><div class="li" id="r_v23"><label for="v23">Other variable</label><div class="num"><span>$</span><input id="v23" inputmode="decimal" autocomplete="off" value="0.25"><span>/hr</span></div></div></div></div>
+    </div>
+    <div class="pfoot"><span>Defaults: JetInsight, N951NB, last 12 months (12/2025 to 11/2026). Variable costs are per flight hour over 401.7 flight hrs. Management fee removed.</span><span>Set a line to 0 to exclude it. Edited lines show in bold.</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const DEFAULTS = {rate:7000, lease:100000, hrs:600, ratio:1.13};
+  const BASE_HRS = 401.7; // JetInsight total flight hours, last 12 months
+  const FIXED0 = [['Crew salaries',621092.41],['Maintenance',309602.38],['Base hangar fee',117117.00],['Wifi usage',102412.66],['Training',50265.81],['Insurance',42944.00],['Employee benefits',34709.14],['Aircraft cleaning',6288.86],['Contract crew',2400.00],['Aircraft miscellaneous',818.50],['Postage / handling',391.43],['Dues and subscriptions',381.00]];
+  const VAR0 = [['Fuel',737660.88],['Engine program',590139.31],['Crew airline',17487.80],['Crew hotel',17228.54],['Other FBO fee',14022.53],['Ramp fee',9793.93],['Crew meal',8583.40],['Ground handling fee',8270.87],['Customs fee',8149.86],['Crew ground transportation',7033.27],['International handling',6780.70],['Airport / facility fee',4901.93],['Trip bonus',4852.50],['Aircraft stock',4793.58],['Parking fee',2154.00],['Special event fee',1500.00],['Landing fee',880.31],['Lavatory fee',751.64],['Crew miscellaneous',530.00],['Tips',380.00],['Customer miscellaneous',355.46],['Pax ground transportation',230.70],['Catering',122.30],['Other variable',101.31]]
+    .map(([n,v])=>[n, Math.round(v/BASE_HRS*100)/100]);
+  const FIX = FIXED0.map(([n,v],i)=>({id:'f'+i,name:n,d:v,v:v}));
+  const VAR = VAR0.map(([n,v],i)=>({id:'v'+i,name:n,d:v,v:v}));
+  const sum = a => a.reduce((t,x)=>t+x.v,0);
+  // Actual paybacks, last 12 months, current structure
+  const ACT = {ownerRev:1432641, block:234, profit:316711, flight:213.4};
+  ACT.ownerRate = ACT.ownerRev/ACT.block; ACT.profitRate = ACT.profit/ACT.block; ACT.retailRate = ACT.ownerRate + ACT.profitRate;
+
+  const S = Object.assign({}, DEFAULTS);
+  const $ = id => document.getElementById(id);
+  const fmt0 = n => Math.round(n).toLocaleString('en-US');
+  const money = n => (n<0?'−$':'$') + fmt0(Math.abs(n));
+  const moneyS = n => { const a=Math.abs(n), s=n<0?'−$':'$';
+    if(a>=1e6) return s+(a/1e6).toFixed(a>=1e7?1:2)+'M';
+    if(a>=1e3) return s+Math.round(a/1e3)+'K'; return s+Math.round(a); };
+  const parse = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:NaN; };
+
+  const fields = {
+    rate:{dec:0}, lease:{dec:0}, hrs:{dec:0}, ratio:{dec:2}
+  };
+  function show(k){ const el=$(k); if(document.activeElement===el) return;
+    el.value = fields[k].dec ? S[k].toFixed(fields[k].dec) : fmt0(S[k]);
+    const r=$(k+'_r'); if(r) r.value = S[k]; }
+
+  Object.keys(fields).forEach(k=>{
+    const el=$(k), r=$(k+'_r');
+    el.addEventListener('input',()=>{ const n=parse(el.value); if(isFinite(n)&&n>=0){ S[k]=n; if(r) r.value=n; update(); } });
+    el.addEventListener('blur',()=>show(k));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter') el.blur(); });
+    if(r) r.addEventListener('input',()=>{ S[k]=+r.value; show(k); update(); });
+  });
+  // line items
+  const fmtItem = (x,dec) => dec? x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : fmt0(x);
+  function rows(list, dec, unit){ return list.map(it=>`<div class="li" id="r_${it.id}"><label for="${it.id}">${it.name}</label><div class="num"><span>$</span><input id="${it.id}" inputmode="decimal" autocomplete="off" value="${fmtItem(it.v,dec)}"><span>${unit}</span></div></div>`).join(''); }
+  $('l_fix').innerHTML = rows(FIX,0,'/yr');
+  $('l_var1').innerHTML = rows(VAR.slice(0,12),1,'/hr');
+  $('l_var2').innerHTML = rows(VAR.slice(12),1,'/hr');
+  function bindItem(it, dec){ const e=$(it.id);
+    e.addEventListener('input',()=>{ const n=parse(e.value); if(isFinite(n)&&n>=0){ it.v=n; update(); } });
+    e.addEventListener('blur',()=>{ e.value=fmtItem(it.v,dec); });
+    e.addEventListener('keydown',ev=>{ if(ev.key==='Enter') e.blur(); }); }
+  FIX.forEach(it=>bindItem(it,0)); VAR.forEach(it=>bindItem(it,1));
+  $('resetA').addEventListener('click',()=>{ FIX.forEach(it=>{it.v=it.d; $(it.id).value=fmtItem(it.v,0);}); VAR.forEach(it=>{it.v=it.d; $(it.id).value=fmtItem(it.v,1);}); S.ratio=DEFAULTS.ratio; show('ratio'); update(); });
+  const ov=$('ov');
+  function openA(){ ov.classList.add('open'); setTimeout(()=>$(FIX[0].id).focus(),0); }
+  function closeA(){ ov.classList.remove('open'); $('openA').focus(); }
+  $('openA').addEventListener('click',openA); $('closeA').addEventListener('click',closeA);
+  ov.addEventListener('click',e=>{ if(e.target===ov) closeA(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ov.classList.contains('open')) closeA(); });
+
+  function calc(hrs){
+    S.fixed = sum(FIX); S.doc = sum(VAR);
+    const block = hrs*S.ratio, revenue = S.rate*block, leaseYr = S.lease*12,
+          variable = S.doc*hrs, cost = leaseYr + S.fixed + variable;
+    return {hrs, block, revenue, leaseYr, fixed:S.fixed, variable, cost, net:revenue-cost};
+  }
+  function contribution(){ S.doc=sum(VAR); return S.rate*S.ratio - S.doc; }
+  function breakeven(){ const c=contribution(); return c>0 ? (S.lease*12+sum(FIX))/c : null; }
+
+  function setSign(el, n){ el.classList.toggle('pos', n>=0); el.classList.toggle('neg', n<0); }
+
+  function update(){
+    const r = calc(S.hrs), be = breakeven(), c = contribution();
+    // hints
+    $('rate_h').textContent = 'Last 12 mo actual retail: ' + money(ACT.retailRate) + ' / block hr';
+    $('lease_h').textContent = money(S.lease*12) + ' / yr · ' + (S.lease/11e6*100).toFixed(2) + '% of $11.0M reference value';
+    $('hrs_h').textContent = '= ' + fmt0(r.block) + ' block hrs/yr · ' + (r.block/12).toFixed(1) + ' block hrs/mo';
+    $('asum').textContent = 'Fixed ' + moneyS(S.fixed) + '/yr · Variable ' + money(S.doc) + '/flight hr';
+    $('t_fix').textContent = money(S.fixed); $('t_var').textContent = money(S.doc); $('t_net').textContent = money(r.net);
+    $('t_net').style.color = r.net>=0?'#4cbb7a':'#e56b6b';
+    $('h_fix').textContent = money(S.fixed); $('h_var1').textContent = money(S.doc)+' total';
+    FIX.concat(VAR).forEach(it=>$('r_'+it.id).classList.toggle('chg', Math.abs(it.v-it.d)>0.005));
+    // drivers: fixed (annual) and variable (annual at selected hours)
+    const dv = FIX.map(it=>({n:it.name,a:it.v,c:'var(--s2)'})).concat(VAR.map(it=>({n:it.name,a:it.v*S.hrs,c:'var(--s3)',h:it.v})));
+    const top = dv.slice().sort((x,y)=>y.a-x.a).slice(0,6), mx = Math.max(...top.map(x=>x.a),1);
+    $('drivers').innerHTML = '<div class="grp">Largest costs at ' + fmt0(S.hrs) + ' hrs (excl. lease)</div>' + top.map(x=>`<div class="drv"><div class="nm"><span>${x.n}</span><span>${moneyS(x.a)}</span></div><div class="bar"><i style="width:${(x.a/mx*100).toFixed(1)}%;background:${x.c}"></i></div></div>`).join('')
+      + '<div class="legend" style="margin-top:4px"><span><i style="background:var(--s2)"></i>Fixed</span><span><i style="background:var(--s3)"></i>Variable</span></div>';
+
+    // KPIs
+    const kn=$('k_net'); setSign(kn, r.net);
+    $('v_net').innerHTML = money(r.net) + '<span class="pill">' + (r.net>=0?'▲ Profit':'▼ Loss') + '</span>';
+    $('s_net').textContent = money(r.revenue) + ' revenue − ' + money(r.cost) + ' cost';
+    if(be===null){ $('v_be').textContent='None'; $('s_be').textContent='Rate does not cover hourly cost'; }
+    else { $('v_be').textContent = fmt0(be) + ' hrs'; $('s_be').textContent = fmt0(be*S.ratio) + ' block hrs · ' + (be*S.ratio/12).toFixed(1) + ' block/mo'; }
+    $('v_m').textContent = r.revenue>0 ? (r.net/r.revenue*100).toFixed(1)+'%' : '–';
+    $('s_m').textContent = 'Net profit ÷ charter revenue';
+    $('v_c').textContent = money(c);
+    $('s_c').textContent = money(S.rate*S.ratio) + ' billed − ' + money(S.doc) + ' variable';
+
+    // compare
+    const same = calc(ACT.flight);
+    $('c_note').textContent = fmt0(ACT.block) + ' block hrs, owner paid ' + money(ACT.ownerRate) + '/hr, retail ' + money(ACT.retailRate) + '/hr';
+    $('c_now').textContent = money(ACT.profit); $('c_now').className='v pos';
+    $('c_now_s').textContent = money(ACT.profitRate) + ' / block hr, no aircraft costs';
+    $('c_sel').textContent = money(r.net); $('c_sel').className='v '+(r.net>=0?'pos':'neg');
+    const d = r.net-ACT.profit;
+    $('c_sel_s').textContent = (d>=0?'+':'−') + moneyS(Math.abs(d)).replace(/^−?/,'') + ' vs last 12 mo, at ' + fmt0(r.block) + ' block hrs';
+    $('c_same').textContent = money(same.net); $('c_same').className='v '+(same.net>=0?'pos':'neg');
+    $('c_same_s').textContent = ACT.flight.toFixed(1) + ' charter flight hrs (JetInsight) at the selected rate and costs';
+
+    drawBar(r); drawLine(r, be);
+  }
+
+  // ---------- charts ----------
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const a in attrs) e.setAttribute(a,attrs[a]); if(parent) parent.appendChild(e); return e; }
+  function niceStep(max, n){ const raw=max/n, p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p; return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p; }
+  function tipAt(tip, plot, x, y, html){
+    tip.innerHTML=html; tip.style.opacity=1;
+    const pw=plot.clientWidth, tw=tip.offsetWidth, th=tip.offsetHeight;
+    let left = x+12; if(left+tw>pw) left = x-tw-12; if(left<0) left=0;
+    let top = y-th-8; if(top<0) top=y+12;
+    tip.style.left=left+'px'; tip.style.top=top+'px';
+  }
+  function hideTip(t){ t.style.opacity=0; }
+
+  // rounded-end rect (right end rounded, for horizontal bars)
+  function hbarPath(x,y,w,h,rad){ rad=Math.min(rad,w,h/2); if(w<=0) return '';
+    return `M${x},${y}H${x+w-rad}Q${x+w},${y} ${x+w},${y+rad}V${y+h-rad}Q${x+w},${y+h} ${x+w-rad},${y+h}H${x}Z`; }
+
+  function drawBar(r){
+    const svg=$('bar'), plot=$('barPlot'), tip=$('barTip'); svg.innerHTML='';
+    const W=plot.clientWidth, H=plot.clientHeight; if(W<50||H<50) return;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const padL=74, padR=12, padT=10, padB=24;
+    const iw=W-padL-padR, ih=H-padT-padB;
+    const max = Math.max(r.revenue, r.cost, 1);
+    const step=niceStep(max,4), top=Math.ceil(max/step)*step;
+    const xs=v=>padL+v/top*iw;
+    // grid
+    for(let v=0; v<=top+1e-6; v+=step){
+      const x=xs(v); el('line',{x1:x,x2:x,y1:padT,y2:padT+ih,stroke:v===0?'#4a525b':'#2a3037','stroke-width':1},svg);
+      const t=el('text',{x:x,y:H-6,'text-anchor':'middle','font-size':10.5,fill:'#9aa3ab'},svg); t.textContent=moneyS(v);
+    }
+    const bh=Math.min(46, ih/2*0.62), gap=(ih-bh*2)/3;
+    const rows=[
+      {label:'Revenue', y:padT+gap, segs:[{name:'Charter revenue',v:r.revenue,c:'var(--rev)',sub:fmt0(r.block)+' block hrs × '+money(S.rate)}]},
+      {label:'Cost', y:padT+gap*2+bh, segs:[
+        {name:'Lease rent',v:r.leaseYr,c:'var(--s1)',sub:money(S.lease)+' × 12'},
+        {name:'Fixed operating',v:r.fixed,c:'var(--s2)',sub:'Annual fixed cost, '+FIX.length+' line items'},
+        {name:'Variable operating',v:r.variable,c:'var(--s3)',sub:fmt0(r.hrs)+' flight hrs × '+money(S.doc)+'/hr'}]}
+    ];
+    rows.forEach(row=>{
+      const lt=el('text',{x:padL-10,y:row.y+bh/2-2,'text-anchor':'end','font-size':12,'font-weight':700,fill:'#e8e6e1'},svg); lt.textContent=row.label;
+      const tot=row.segs.reduce((a,s)=>a+s.v,0);
+      const vt=el('text',{x:padL-10,y:row.y+bh/2+12,'text-anchor':'end','font-size':11,fill:'#9aa3ab'},svg); vt.textContent=moneyS(tot);
+      let acc=0;
+      row.segs.forEach((s,i)=>{
+        const x0=xs(acc), w=Math.max(0, xs(acc+s.v)-x0 - (i<row.segs.length-1?2:0));
+        const last=i===row.segs.length-1;
+        let shape;
+        if(last) shape=el('path',{d:hbarPath(x0,row.y,w,bh,4),fill:s.c},svg);
+        else shape=el('rect',{x:x0,y:row.y,width:w,height:bh,fill:s.c},svg);
+        if(w>58){ const t=el('text',{x:x0+8,y:row.y+bh/2+4,'font-size':11.5,'font-weight':700,fill:'#0b0e11','pointer-events':'none'},svg); t.textContent=moneyS(s.v); }
+        const hit=el('rect',{x:x0,y:row.y-4,width:Math.max(w,6),height:bh+8,fill:'transparent',style:'cursor:default'},svg);
+        hit.addEventListener('mousemove',e=>{ const b=plot.getBoundingClientRect();
+          tipAt(tip,plot,e.clientX-b.left,e.clientY-b.top,`<b>${s.name}</b><br>${money(s.v)}<br><span style="color:#b9c0c7">${s.sub}</span>`); shape.style.opacity=.85; });
+        hit.addEventListener('mouseleave',()=>{ hideTip(tip); shape.style.opacity=1; });
+        acc+=s.v;
+      });
+    });
+    // net marker between bars
+    const netY = padT+gap+bh+gap/2+4;
+    const nt=el('text',{x:padL+4,y:netY,'font-size':11.5,'font-weight':700,fill:r.net>=0?'#4cbb7a':'#e56b6b'},svg);
+    nt.textContent = (r.net>=0?'Net profit ':'Net loss ') + money(Math.abs(r.net));
+  }
+
+  function drawLine(r, be){
+    const svg=$('line'), plot=$('linePlot'), tip=$('lineTip'); svg.innerHTML='';
+    const W=plot.clientWidth, H=plot.clientHeight; if(W<50||H<50) return;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const padL=56, padR=14, padT=12, padB=26;
+    const iw=W-padL-padR, ih=H-padT-padB;
+    const xMax = Math.max(1200, Math.ceil(S.hrs/100)*100+100);
+    const pts=[]; const N=120; for(let i=0;i<=N;i++){ const h=xMax*i/N; pts.push(calc(h)); }
+    let yMin=Math.min(...pts.map(p=>p.net),0), yMax=Math.max(...pts.map(p=>p.net),0, ACT.profit);
+    const step=niceStep((yMax-yMin)||1,5); yMin=Math.floor(yMin/step)*step; yMax=Math.ceil(yMax/step)*step;
+    const xs=h=>padL+h/xMax*iw, ys=v=>padT+(yMax-v)/(yMax-yMin)*ih;
+    // y grid
+    for(let v=yMin; v<=yMax+1e-6; v+=step){
+      const y=ys(v); el('line',{x1:padL,x2:padL+iw,y1:y,y2:y,stroke:Math.abs(v)<1e-6?'#5d666f':'#2a3037','stroke-width':Math.abs(v)<1e-6?1.25:1},svg);
+      const t=el('text',{x:padL-8,y:y+3.5,'text-anchor':'end','font-size':10.5,fill:'#9aa3ab'},svg); t.textContent=moneyS(v);
+    }
+    const xstep = niceStep(xMax,6);
+    for(let h=0; h<=xMax+1e-6; h+=xstep){ const t=el('text',{x:xs(h),y:H-8,'text-anchor':'middle','font-size':10.5,fill:'#9aa3ab'},svg); t.textContent=fmt0(h); }
+    // loss / profit tint
+    const z=ys(0);
+    el('rect',{x:padL,y:padT,width:iw,height:Math.max(0,z-padT),fill:'#4cbb7a',opacity:.07},svg);
+    el('rect',{x:padL,y:z,width:iw,height:Math.max(0,padT+ih-z),fill:'#e56b6b',opacity:.05},svg);
+    // last-12 reference line
+    const ry=ys(ACT.profit);
+    el('line',{x1:padL,x2:padL+iw,y1:ry,y2:ry,stroke:'#c9a464','stroke-width':1.5,'stroke-dasharray':'5 4'},svg);
+    const rl=el('text',{x:padL+6,y:ry-5,'font-size':10.5,'font-weight':600,fill:'#c9a464'},svg); rl.textContent='Last 12 mo profit, current structure '+moneyS(ACT.profit);
+    // line
+    const d=pts.map((p,i)=>(i?'L':'M')+xs(p.hrs).toFixed(1)+','+ys(p.net).toFixed(1)).join('');
+    el('path',{d,fill:'none',stroke:'#d8dde2','stroke-width':2,'stroke-linejoin':'round'},svg);
+    // breakeven
+    if(be!==null && be<=xMax){
+      const bx=xs(be);
+      el('line',{x1:bx,x2:bx,y1:padT,y2:padT+ih,stroke:'#9aa3ab','stroke-width':1,'stroke-dasharray':'2 3'},svg);
+      const anchorEnd = bx > padL+iw-120;
+      const bt=el('text',{x:bx+(anchorEnd?-6:6),y:padT+ih-8,'text-anchor':anchorEnd?'end':'start','font-size':10.5,'font-weight':600,fill:'#9aa3ab'},svg);
+      bt.textContent='Breakeven '+fmt0(be)+' hrs';
+    }
+    // current point
+    const cx=xs(S.hrs), cy=ys(r.net);
+    el('circle',{cx,cy,r:6,fill:r.net>=0?'#4cbb7a':'#e56b6b',stroke:'#1b2026','stroke-width':2},svg);
+    const lblRight = cx < padL+iw-130;
+    const ct=el('text',{x:cx+(lblRight?10:-10),y:cy+(r.net>=0?16:-10),'text-anchor':lblRight?'start':'end','font-size':11.5,'font-weight':700,fill:r.net>=0?'#4cbb7a':'#e56b6b'},svg);
+    ct.textContent=fmt0(S.hrs)+' hrs: '+moneyS(r.net);
+    // last year volume marker
+    const lyH = ACT.flight;
+    if(lyH<=xMax){ const lx=xs(lyH); el('line',{x1:lx,x2:lx,y1:z-4,y2:z+4,stroke:'#c9a464','stroke-width':2},svg);
+      const lt=el('text',{x:lx,y:z+16,'text-anchor':'middle','font-size':10,fill:'#c9a464'},svg); lt.textContent='Last yr volume'; }
+    // hover
+    const cross=el('line',{x1:0,x2:0,y1:padT,y2:padT+ih,stroke:'#e8e6e1','stroke-width':1,opacity:0,'pointer-events':'none'},svg);
+    const dot=el('circle',{r:4.5,fill:'#d8dde2',stroke:'#1b2026','stroke-width':2,opacity:0,'pointer-events':'none'},svg);
+    const hit=el('rect',{x:padL,y:padT,width:iw,height:ih,fill:'transparent'},svg);
+    function move(clientX){
+      const b=plot.getBoundingClientRect(); let px=clientX-b.left;
+      px=Math.max(padL,Math.min(padL+iw,px));
+      const h=Math.round((px-padL)/iw*xMax/10)*10, p=calc(h), x=xs(h), y=ys(p.net);
+      cross.setAttribute('x1',x); cross.setAttribute('x2',x); cross.setAttribute('opacity',.35);
+      dot.setAttribute('cx',x); dot.setAttribute('cy',y); dot.setAttribute('opacity',1);
+      tipAt(tip,plot,x,y,`<b>${fmt0(h)} flight hrs</b> · ${fmt0(p.block)} block<br>Revenue ${money(p.revenue)}<br>Cost ${money(p.cost)}<br><b>Net ${money(p.net)}</b>`);
+    }
+    hit.addEventListener('mousemove',e=>move(e.clientX));
+    hit.addEventListener('touchmove',e=>{ move(e.touches[0].clientX); e.preventDefault(); },{passive:false});
+    hit.addEventListener('mouseleave',()=>{ cross.setAttribute('opacity',0); dot.setAttribute('opacity',0); hideTip(tip); });
+    hit.addEventListener('touchend',()=>{ cross.setAttribute('opacity',0); dot.setAttribute('opacity',0); hideTip(tip); });
+  }
+
+  Object.keys(fields).forEach(show);
+  update();
+  let raf; const ro=new ResizeObserver(()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(update); });
+  ro.observe($('barPlot')); ro.observe($('linePlot'));
+})();
+</script>
+
+
+</body></html>

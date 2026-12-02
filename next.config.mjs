@@ -7,6 +7,14 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ["node-ical"],
   },
+  async headers() {
+    return [
+      {
+        source: "/tools/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/dashboard", destination: "/aircraft-management/pipeline", permanent: true },
